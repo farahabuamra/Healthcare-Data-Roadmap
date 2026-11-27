@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خارطة طريق تحليل البيانات الصحية للصيادلة | Farah AbuAmra</title>
+<meta name="description" content="A mini roadmap for pharmacists: Excel, SQL and Python with health data. خارطة طريق مصغّرة للصيادلة.">
+<meta name="theme-color" content="#142841">
+<meta property="og:title" content="Your First Steps in Healthcare Data Analysis">
+<meta property="og:description" content="Excel, SQL, Python and two health-data projects. A mini roadmap for pharmacists.">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:"Zain";src:url("assets/fonts/Zain-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Zain";src:url("assets/fonts/Zain-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url("assets/fonts/ArefRuqaa-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+
+:root{
+  --navy:#142841;
+  --burgundy:#490B1A;
+  --slate:#798DA6;
+  --cream:#FFEED2;
+  --max:880px;
+  --gutter:clamp(1.25rem,5vw,2rem);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--navy);font:400 1.125rem/1.7 "Zain",system-ui,sans-serif}
+html[lang=en] body{line-height:1.55}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;gap:.9rem;min-height:56px}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:50%;display:block}
+.sp{flex:1}
+.chip{font-weight:700;font-size:1rem;white-space:nowrap}
+.langbtn{font:inherit;font-weight:700;font-size:1rem;line-height:1.4;color:var(--cream);background:transparent;border:1.5px solid var(--cream);border-radius:999px;padding:.15rem 1rem;cursor:pointer}
+.langbtn:hover{background:var(--cream);color:var(--navy)}
+.bar{height:3px;background:var(--slate)}
+.bar i{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
+
+/* ---------- hero + where are you ---------- */
+.dark{background:var(--navy);color:var(--cream)}
+.hero{padding-block:3.5rem 1.5rem}
+.kicker{font-weight:700;font-size:1.05rem;opacity:.8;margin-bottom:1rem}
+.hero h1{font-family:"Aref Ruqaa","Zain",serif;font-weight:400;font-size:clamp(2.7rem,10.5vw,4.9rem);line-height:1.45;margin-bottom:1rem}
+html[lang=en] .hero h1{font-family:"Zain",sans-serif;font-weight:700;font-size:clamp(2.3rem,8.5vw,4.2rem);line-height:1.1}
+.lead{font-size:clamp(1.2rem,3.7vw,1.5rem);max-width:34em;margin-bottom:1.75rem}
+.pills{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.9rem}
+.pill{border:1.5px solid var(--slate);border-radius:999px;padding:.2rem 1.15rem;font-weight:700;font-size:1.1rem}
+.sep{color:var(--slate);font-weight:700}
+.sep::before{content:"\203A"}
+.time{font-size:1.05rem;opacity:.85}
+
+.where{padding-block:2.5rem 3.5rem}
+.where h2{font-family:"Aref Ruqaa","Zain",serif;font-weight:400;font-size:clamp(2.2rem,7vw,3rem);line-height:1.5;margin-bottom:.25rem}
+html[lang=en] .where h2{font-family:"Zain",sans-serif;font-weight:700;font-size:clamp(1.8rem,6vw,2.4rem);line-height:1.2;margin-bottom:.5rem}
+.where .sub{opacity:.85;margin-bottom:1.5rem}
+.opts{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.opt{display:flex;align-items:center;gap:.9rem;background:var(--cream);color:var(--navy);border-radius:20px;padding:1rem 1.15rem;text-decoration:none;min-height:88px}
+.opt:hover{outline:3px solid var(--slate);outline-offset:3px}
+.opt .n{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-weight:700}
+.opt b{display:block;font-size:1.15rem;line-height:1.4}
+.opt small{display:block;font-size:.98rem;line-height:1.4;opacity:.85}
+.opt .go{margin-inline-start:auto;font-size:1.4rem;font-weight:700}
+
+/* ---------- path ---------- */
+.path{padding-block:2.5rem 0}
+.pnote{font-size:1rem;max-width:42em;margin-bottom:.4rem}
+.pnote.warn{color:var(--burgundy);font-weight:700}
+.stage{scroll-margin-top:64px;margin-top:3.5rem;padding-top:3.5rem;border-top:1.5px solid var(--slate)}
+.stage:first-of-type{margin-top:2rem;padding-top:0;border-top:0}
+.shead{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.eyebrow{color:var(--burgundy);font-weight:700;font-size:1.15rem}
+.starttag{background:var(--burgundy);color:var(--cream);border-radius:999px;padding:.05rem .85rem;font-size:.95rem;font-weight:700}
+.starttag[hidden]{display:none}
+.scount{margin-inline-start:auto;color:var(--burgundy);font-weight:700}
+.sname{font-weight:700;font-size:clamp(3.6rem,15vw,7rem);line-height:1.05;margin:.1rem 0 1rem}
+
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:1.75rem 0 1rem}
+.bhead h3{font-size:1.45rem;font-weight:700;line-height:1.4}
+.tpill{border:1.5px solid var(--burgundy);color:var(--burgundy);border-radius:999px;padding:0 .85rem;font-weight:700;font-size:.98rem}
+
+.cards{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--navy);color:var(--cream);border-radius:22px;overflow:hidden;text-decoration:none}
+.card:hover,.card:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px}
+.thumb{position:relative;display:block;aspect-ratio:16/9;background:var(--burgundy)}
+.tile{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:2.4rem;color:var(--cream)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset-inline-end:.75rem;bottom:.75rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--cream)}
+.play::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);border-style:solid;border-width:.5rem 0 .5rem .8rem;border-color:transparent transparent transparent var(--navy)}
+.cbody{display:flex;flex-direction:column;gap:.4rem;flex:1;padding:1.1rem 1.25rem 1.25rem}
+.ctype{font-size:.98rem;font-weight:700;opacity:.8}
+.ctitle{font-size:1.35rem;font-weight:700;line-height:1.35}
+.cwhy{font-size:1.02rem;opacity:.92;line-height:1.55}
+.open{align-self:flex-start;margin-top:.7rem;background:var(--cream);color:var(--navy);font-weight:700;border-radius:999px;padding:.3rem 1.3rem}
+
+.move{margin-top:2rem;border:2px solid var(--navy);border-radius:26px;padding:1.5rem clamp(1.1rem,4vw,2rem) 1.25rem;scroll-margin-top:72px}
+.move h3{font-family:"Aref Ruqaa","Zain",serif;font-weight:400;font-size:clamp(1.9rem,6vw,2.5rem);line-height:1.5}
+html[lang=en] .move h3{font-family:"Zain",sans-serif;font-weight:700;font-size:1.7rem;line-height:1.3}
+.move .mtime{margin:.3rem 0 .8rem}
+.move .mlead{font-weight:700;margin:1rem 0 .4rem}
+.kaggle{border-inline-start:5px solid var(--burgundy);padding:.1rem 1rem;margin:.4rem 0 1.1rem;font-size:1.02rem;line-height:1.6}
+.kaggle b{display:block;color:var(--burgundy)}
+
+.tick{position:relative;display:flex;align-items:flex-start;gap:.9rem;min-height:48px;padding:.55rem 0;cursor:pointer}
+.tick input{position:absolute;opacity:0;width:2rem;height:2rem;margin:0}
+.badge{position:relative;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-weight:700;font-size:1rem;line-height:1;margin-top:.1rem}
+.tick input:focus-visible + .badge{outline:3px solid var(--slate);outline-offset:3px}
+.tick input:checked + .badge{background:var(--burgundy);border-color:var(--burgundy);color:transparent}
+.tick input:checked + .badge::after{content:"\2713";position:absolute;inset:0;display:grid;place-items:center;color:var(--cream);font-size:1.1rem}
+.ttext{font-size:1.15rem;line-height:1.55}
+.hint{display:block;font-size:.98rem;opacity:.85}
+.cards + .tick{margin-top:.6rem}
+
+.stage-done{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;margin-top:1.25rem;background:var(--burgundy);color:var(--cream);border-radius:18px;padding:.9rem 1.25rem;font-weight:700}
+.stage-done[hidden]{display:none}
+.stage-done a{margin-inline-start:auto;text-underline-offset:4px}
+
+/* ---------- closing ---------- */
+.close{background:var(--burgundy);color:var(--cream);margin-top:4.5rem;padding-block:4rem 3rem}
+.sign{font-family:"Aref Ruqaa","Zain",serif;font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.6;margin-bottom:1.75rem}
+html[lang=en] .sign{font-family:"Zain",sans-serif;font-weight:700;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.2}
+.nw{white-space:nowrap}
+.sign bdi{font-family:"Zain",sans-serif;font-weight:700;font-size:.85em}
+.close p.msg{max-width:34em;font-size:1.2rem}
+.me{display:flex;align-items:center;gap:.8rem;margin-top:2.5rem;font-weight:700;font-size:1.1rem}
+.me img{width:56px;height:56px;border-radius:50%;border:2px solid var(--cream);display:block}
+.reset{margin-top:1.5rem;font:inherit;font-size:.95rem;color:var(--cream);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;opacity:.85}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =====================================================================
+   EDIT HERE. All texts and links live in this block.
+   Each text is { en: "...", ar: "..." }.
+   To add a picture for a card, put a file in assets/ and add  img: "assets/name.jpg"
+   ===================================================================== */
+
+var UI = {
+  title:   { en:"Healthcare Data Analysis Roadmap for Pharmacists | Farah AbuAmra", ar:"خارطة طريق تحليل البيانات الصحية للصيادلة | Farah AbuAmra" },
+  other:   { en:"عربي", ar:"English" },
+  otherLabel:{ en:"Switch to Arabic", ar:"Switch to English" },
+  kicker:  { en:"Your First Steps in Healthcare Data Analysis", ar:"Your First Steps in Healthcare Data Analysis" },
+  h1:      { en:"A mini roadmap for pharmacists", ar:"خارطة طريق مصغّرة للصيدلة" },
+  lead:    { en:"Healthcare data analysis isn't just code and numbers. It's understanding the clinical context, and that's the most important part, the one you already have.",
+             ar:"تحليل البيانات الصحية مش مجرد أكواد وأرقام؛ هو فهم للسياق الطبي، وهاد الجزء الأهم اللي أنت بتملكه أصلًا!" },
+  pillsLabel:{ en:"Excel, then SQL, then Python", ar:"Excel ثم SQL ثم Python" },
+  time:    { en:"About 4 to 5 weeks at your own pace. All times on this page are rough estimates.",
+             ar:"حوالي 4 إلى 5 أسابيع على راحتك. كل المدد في هالصفحة تقريبية." },
+
+  whereTitle:{ en:"Where are you now?", ar:"وين إنت هلأ؟" },
+  whereSub:  { en:"Pick the closest one and jump to your next step.", ar:"اختار الأقرب وروح مباشرة للخطوة الجاية." },
+
+  pathNote:  { en:"Tick each step when you finish it. Your progress is saved in this browser, on this device.",
+               ar:"علّم على كل خطوة لما تخلصها. تقدّمك بينحفظ في هالمتصفح، على هالجهاز." },
+  pathNote2: { en:"Opened this link inside another app, like Instagram? To be safe, open it in Safari or Chrome so your progress stays saved.",
+               ar:"فتحت الرابط من جوّا تطبيق، مثل Instagram؟ عشان تضمن إنه يضل تقدّمك محفوظ، افتحه في Safari أو Chrome." },
+  noSave:    { en:"This browser can't save your progress. Open the link in Safari or Chrome to keep it.",
+               ar:"هالمتصفح ما بيقدر يحفظ تقدّمك. افتح الرابط في Safari أو Chrome عشان يضل محفوظ." },
+
+  stage:     { en:"Stage", ar:"المرحلة" },
+  start:     { en:"You start here", ar:"ابدأ من هون" },
+  open:      { en:"Open", ar:"افتح" },
+  moveTitle: { en:"When to move on", ar:"متى تنتقل للمرحلة الجاية؟" },
+  moveLead:  { en:"When you've:", ar:"لما:" },
+  answer:    { en:"Answered these questions:", ar:"تجاوب على الأسئلة هاي:" },
+  types:     { video:{en:"Video",ar:"فيديو"}, playlist:{en:"YouTube playlist",ar:"قائمة تشغيل على YouTube"}, site:{en:"Interactive website",ar:"موقع تفاعلي"}, dataset:{en:"Dataset on Kaggle",ar:"داتا على Kaggle"} },
+  kaggleTitle:{ en:"Heads up: Kaggle needs an account", ar:"تنبيه: Kaggle بدها حساب" },
+  kaggleText: { en:"You need a free Kaggle account to download the data. Sign up first (email or Google), then open the link. If the link doesn't open, search for the dataset name on Kaggle.",
+                ar:"لازم يكون عندك حساب مجاني على Kaggle عشان تنزّل الداتا. سجّل أول (بالإيميل أو بـ Google)، وبعدها افتح الرابط. وإذا الرابط ما فتح، ابحث عن اسم الداتا في Kaggle." },
+  stageDone: { en:"Stage complete.", ar:"خلّصت المرحلة." },
+  next:      { en:"Next:", ar:"الجاية:" },
+  allDone:   { en:"All stages complete.", ar:"خلّصت كل المراحل." },
+
+  signLines: { en:["As I always say,","it's not about the tool,","it's about the mindset."],
+               ar:["وزي ما بضل أقول،","<span class=\"nw\">هي مش بالـ <bdi>tool</bdi></span>","<span class=\"nw\">قد ما هي بالـ <bdi>mindset</bdi></span>"] },
+  closeMsg:  { en:"Stuck on a step, or finished the roadmap? Send me a message and tell me where you are. Your feedback shapes the next version.",
+               ar:"إذا علقت بخطوة، أو خلّصت المسار، ابعتلي رسالة وخبّرني وين صرت. ملاحظاتك بتحدد شكل النسخة الجاية." },
+  reset:     { en:"Reset my progress", ar:"امسح تقدّمي" },
+  resetAsk:  { en:"Clear all your ticks?", ar:"بدك تمسح كل التعليمات؟" }
+};
+
+var START_OPTIONS = [
+  { n:1, target:"stage-excel",  stage:"excel",  text:{en:"I haven't started",ar:"ما بدأت"},                       sub:{en:"Start with Excel",ar:"ابدأ من Excel"} },
+  { n:2, target:"stage-sql",    stage:"sql",    text:{en:"I've started SQL or Python",ar:"بلّشت SQL أو Python"},   sub:{en:"Go to SQL",ar:"روح على SQL"} },
+  { n:3, target:"python-move",  stage:"python", text:{en:"I have the basics and want a project",ar:"عندي أساسيات وبدي مشروع"}, sub:{en:"Go to the Python project",ar:"روح على مشروع Python"} }
+];
+
+var STAGES = [
+  {
+    id:"excel", n:1, name:"Excel",
+    learn:{
+      title:{en:"Learn",ar:"تعلّم"}, time:{en:"About 1 week",ar:"حوالي أسبوع"},
+      items:[
+        { type:"video", tile:"Excel",
+          url:"https://youtu.be/_g5roKHj95o",
+          thumb:"https://img.youtube.com/vi/_g5roKHj95o/mqdefault.jpg",
+          title:{en:"Excel for data analysis",ar:"Excel في تحليل البيانات"},
+          meta:{en:"10 minutes",ar:"10 دقائق"} },
+        { type:"playlist", tile:"Excel",
+          url:"https://youtube.com/playlist?list=PLUaB-1hjhk8Hyd5NiPQ9CND82vNodlFF5",
+          title:{en:"Intermediate Excel for data analysis",ar:"كورس متوسط عن Excel لتحليل البيانات"} }
+      ]
+    },
+    move:{
+      time:{en:"Project: about 1 week",ar:"المشروع: حوالي أسبوع"},
+      dataset:{ id:"excel-data", kaggle:true, type:"dataset", tile:"Kaggle",
+        url:"https://www.kaggle.com/milanzdravkovic/pharma-sales-data",
+        title:{en:"Pharma Sales Data",ar:"Pharma Sales Data"},
+        why:{en:"Health data about drugs, with tasks from easy to medium, so you explore the field on your own.",
+             ar:"بيانات صحية عن الأدوية، ومهام من سهلة لمتوسطة عشان تستكشف المجال بإيدك."},
+        tick:{en:"I downloaded the data",ar:"نزّلت الداتا"} },
+      questions:[
+        { id:"excel-q1", text:{en:"What are the columns and rows in the monthly file?",ar:"شو الأعمدة والصفوف اللي بالملف الشهري؟"} },
+        { id:"excel-q2", text:{en:"Which drug class has the highest sales, and which has the lowest?",ar:"أي فئة دوائية الأعلى مبيعًا وأي فئة الأقل؟"} },
+        { id:"excel-q3", text:{en:"Pick the antihistamines class and describe its sales over the last 3 months.",ar:"اختار فئة مضادات الهيستامين ووصف مبيعاتها آخر 3 شهور."},
+          hint:{en:"A simple chart and two or three sentences explaining what you see is enough.",ar:"يكفي رسم بياني بسيط وجملتين أو ثلاث تشرح فيهم اللي شفته."} }
+      ]
+    }
+  },
+  {
+    id:"sql", n:2, name:"SQL",
+    learn:{
+      title:{en:"Learn by doing",ar:"تعلّم بالتطبيق"}, time:{en:"About 1 week",ar:"حوالي أسبوع"},
+      items:[
+        { type:"site", tile:"SQL",
+          url:"https://sqlbolt.com/",
+          title:{en:"SQLBolt",ar:"SQLBolt"},
+          meta:{en:"Interactive exercises, beginner to intermediate",ar:"تمارين تفاعلية، من المبتدئ للمتوسط"},
+          why:{en:"Hands-on exercises instead of video, and it covers all the SQL basics.",
+               ar:"تطبيق عملي بدل الفيديو، وفيه كل أساسيات SQL."} }
+      ]
+    },
+    move:{
+      time:null, dataset:null,
+      only:{ id:"sql-done", text:{en:"Finished the site's lessons and solved the exercises",ar:"أنهيت دروس الموقع وحليت التمارين"} }
+    }
+  },
+  {
+    id:"python", n:3, name:"Python",
+    learn:{
+      title:{en:"Learn",ar:"تعلّم"}, time:{en:"2 to 3 days",ar:"من 2 إلى 3 أيام"},
+      items:[
+        { type:"video", tile:"Python",
+          url:"https://youtu.be/K5KVEU3aaeQ",
+          thumb:"https://img.youtube.com/vi/K5KVEU3aaeQ/mqdefault.jpg",
+          title:{en:"Intermediate Python course",ar:"كورس متوسط عن Python"},
+          meta:{en:"One long video",ar:"فيديو طويل"},
+          why:{en:"Long, but it covers most of the basics.",ar:"طويل، بس بيغطي أغلب الأساسيات."} }
+      ]
+    },
+    move:{
+      time:{en:"Project: about 1 week",ar:"المشروع: حوالي أسبوع"},
+      dataset:{ id:"python-data", kaggle:true, type:"dataset", tile:"Kaggle",
+        url:"https://www.kaggle.com/brandao/diabetes",
+        title:{en:"Diabetes 130-US Hospitals",ar:"Diabetes 130-US Hospitals"},
+        why:{en:"Health data with clinical measures like HbA1c, so you can use your medical background.",
+             ar:"بيانات صحية فيها قياسات طبية مثل HbA1c، عشان تستفيد من خلفيتك الطبية."},
+        tick:{en:"I downloaded the data",ar:"نزّلت الداتا"} },
+      questions:[
+        { id:"python-q1", text:{en:"Identify 3 problems in the data and fix them.",ar:"حدد 3 مشاكل في البيانات وقم بحلها."} },
+        { id:"python-q2", text:{en:"What is the distribution of HbA1c test results in the file?",ar:"شو توزيع نتائج فحص HbA1c بالملف؟"} },
+        { id:"python-q3", text:{en:"Does the share of patients who had an HbA1c test differ by age group?",ar:"هل نسبة اللي انعمل لهم فحص HbA1c بتختلف حسب الفئة العمرية؟"} }
+      ]
+    }
+  }
+];
+
+/* =====================================================================
+   Code below does not need editing.
+   ===================================================================== */
+
+var KEY = "roadmap-progress-v1", LKEY = "roadmap-lang", SKEY = "roadmap-start";
+var memory = {};
+var canSave = (function(){ try { localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return true; } catch(e){ return false; } })();
+function read(k){ try { return localStorage.getItem(k); } catch(e){ return memory[k] || null; } }
+function write(k,v){ memory[k] = v; try { localStorage.setItem(k,v); } catch(e){} }
+
+var lang = (function(){
+  var q = (location.search.match(/[?&]lang=(en|ar)/) || [])[1];
+  return q || read(LKEY) || "ar";
+})();
+if (lang !== "en" && lang !== "ar") lang = "ar";
+var done = {}; try { done = JSON.parse(read(KEY) || "{}") || {}; } catch(e){ done = {}; }
+var startStage = read(SKEY) || "";
+
+function T(o){ return o[lang]; }
+function bidi(s){ return '<bdi dir="ltr">' + s + '</bdi>'; }
+
+function cardHTML(it){
+  var img = it.img || it.thumb;
+  var imgTag = img ? '<img src="' + img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "";
+  var play = (it.type === "video" || it.type === "playlist") ? '<span class="play" aria-hidden="true"></span>' : "";
+  var kind = T(UI.types[it.type]);
+  var meta = it.meta ? " · " + T(it.meta) : "";
+  var why = it.why ? '<span class="cwhy">' + T(it.why) + '</span>' : "";
+  return '<a class="card" href="' + it.url + '" target="_blank" rel="noopener noreferrer">' +
+    '<span class="thumb"><span class="tile" aria-hidden="true">' + it.tile + '</span>' + imgTag + play + '</span>' +
+    '<span class="cbody"><span class="ctype">' + kind + meta + '</span>' +
+    '<span class="ctitle">' + T(it.title) + '</span>' + why +
+    '<span class="open">' + T(UI.open) + ' ↗</span></span></a>';
+}
+
+function tickHTML(id, num, text, hint){
+  return '<label class="tick"><input type="checkbox" data-id="' + id + '"' + (done[id] ? " checked" : "") + '>' +
+    '<span class="badge">' + (num || "") + '</span>' +
+    '<span class="ttext">' + text + (hint ? '<span class="hint">' + hint + '</span>' : "") + '</span></label>';
+}
+
+function stageHTML(s, idx){
+  var h = '<section class="stage" id="stage-' + s.id + '" data-stage="' + s.id + '">';
+  h += '<div class="shead"><span class="eyebrow">' + T(UI.stage) + " " + s.n + '</span>' +
+       '<span class="starttag" data-start="' + s.id + '"' + (startStage === s.id ? "" : " hidden") + '>' + T(UI.start) + '</span>' +
+       '<span class="scount" data-count></span></div>';
+  h += '<h2 class="sname">' + s.name + '</h2>';
+
+  h += '<div class="bhead"><h3>' + T(s.learn.title) + '</h3><span class="tpill">' + T(s.learn.time) + '</span></div>';
+  h += '<div class="cards">' + s.learn.items.map(cardHTML).join("") + '</div>';
+
+  var m = s.move;
+  h += '<div class="move" id="' + s.id + '-move"><h3>' + T(UI.moveTitle) + '</h3>';
+  if (m.time) h += '<p class="mtime"><span class="tpill">' + T(m.time) + '</span></p>';
+  h += '<p class="mlead">' + T(UI.moveLead) + '</p>';
+  if (m.only) {
+    h += tickHTML(m.only.id, "", T(m.only.text));
+  } else {
+    var d = m.dataset;
+    if (d.kaggle) h += '<div class="kaggle"><b>' + T(UI.kaggleTitle) + '</b>' + T(UI.kaggleText) + '</div>';
+    h += '<div class="cards">' + cardHTML(d) + '</div>';
+    h += tickHTML(d.id, "", T(d.tick));
+    h += '<p class="mlead">' + T(UI.answer) + '</p>';
+    h += m.questions.map(function(q, i){ return tickHTML(q.id, i + 1, T(q.text), q.hint ? T(q.hint) : ""); }).join("");
+  }
+  h += '</div>';
+
+  var nxt = STAGES[idx + 1];
+  h += '<div class="stage-done" hidden><span>' + T(UI.stageDone) + '</span>' +
+       (nxt ? '<a href="#stage-' + nxt.id + '">' + T(UI.next) + " " + nxt.name + ' ↓</a>' : '<span>' + T(UI.allDone) + '</span>') + '</div>';
+  h += '</section>';
+  return h;
+}
+
+function render(){
+  var rtl = lang === "ar";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? "rtl" : "ltr";
+  document.title = T(UI.title);
+
+  var h = '<header class="top"><div class="wrap"><div class="brand"><img src="assets/logo.png" alt="">Farah AbuAmra</div>' +
+    '<span class="sp"></span><span class="chip" id="chip" aria-live="polite"></span>' +
+    '<button class="langbtn" id="lang" type="button" aria-label="' + T(UI.otherLabel) + '">' + T(UI.other) + '</button></div>' +
+    '<div class="bar"><i id="bar"></i></div></header>';
+
+  h += '<main>';
+  h += '<div class="dark"><div class="wrap hero"><p class="kicker">' + T(UI.kicker) + '</p>' +
+       '<h1>' + T(UI.h1) + '</h1><p class="lead">' + T(UI.lead) + '</p>' +
+       '<div class="pills" role="img" aria-label="' + T(UI.pillsLabel) + '"><span class="pill">Excel</span><span class="sep"></span><span class="pill">SQL</span><span class="sep"></span><span class="pill">Python</span></div>' +
+       '<p class="time">' + T(UI.time) + '</p></div>';
+  h += '<div class="wrap where"><h2>' + T(UI.whereTitle) + '</h2><p class="sub">' + T(UI.whereSub) + '</p><div class="opts">' +
+       START_OPTIONS.map(function(o){
+         return '<a class="opt" href="#' + o.target + '" data-start="' + o.stage + '"><span class="n">' + o.n + '</span>' +
+                '<span><b>' + T(o.text) + '</b><small>' + T(o.sub) + '</small></span><span class="go" aria-hidden="true">↓</span></a>';
+       }).join("") + '</div></div></div>';
+
+  h += '<div class="wrap path"><p class="pnote">' + T(UI.pathNote) + '</p>' +
+       (canSave ? '<p class="pnote">' + T(UI.pathNote2) + '</p>' : '<p class="pnote warn">' + T(UI.noSave) + '</p>') +
+       STAGES.map(stageHTML).join("") + '</div>';
+
+  h += '<footer class="close"><div class="wrap"><p class="sign">' + T(UI.signLines).join("<br>") + '</p>' +
+       '<p class="msg">' + T(UI.closeMsg) + '</p>' +
+       '<div class="me"><img src="assets/logo.png" alt="">Farah AbuAmra</div>' +
+       '<button class="reset" id="reset" type="button">' + T(UI.reset) + '</button></div></footer>';
+  h += '</main>';
+
+  document.getElementById("app").innerHTML = h;
+  update();
+}
+
+function update(){
+  var all = document.querySelectorAll("input[data-id]"), n = 0;
+  Array.prototype.forEach.call(all, function(i){ if (i.checked) n++; });
+  document.getElementById("chip").innerHTML = bidi(n + " / " + all.length);
+  document.getElementById("bar").style.width = (all.length ? (100 * n / all.length) : 0) + "%";
+  Array.prototype.forEach.call(document.querySelectorAll(".stage"), function(sec){
+    var inp = sec.querySelectorAll("input[data-id]"), c = 0;
+    Array.prototype.forEach.call(inp, function(i){ if (i.checked) c++; });
+    sec.querySelector("[data-count]").innerHTML = bidi(c + " / " + inp.length);
+    sec.querySelector(".stage-done").hidden = !(inp.length && c === inp.length);
+  });
+}
+
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if (!el.matches || !el.matches("input[data-id]")) return;
+  if (el.checked) done[el.getAttribute("data-id")] = 1; else delete done[el.getAttribute("data-id")];
+  write(KEY, JSON.stringify(done));
+  update();
+});
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target : null;
+  if (!t) return;
+  var lb = t.closest("#lang");
+  if (lb) {
+    lang = lang === "ar" ? "en" : "ar";
+    write(LKEY, lang);
+    try { history.replaceState(null, "", location.pathname + "?lang=" + lang + location.hash); } catch(err){}
+    render();
+    document.getElementById("lang").focus({preventScroll:true});
+    return;
+  }
+  var opt = t.closest(".opt");
+  if (opt) {
+    startStage = opt.getAttribute("data-start");
+    write(SKEY, startStage);
+    Array.prototype.forEach.call(document.querySelectorAll(".starttag"), function(tag){
+      tag.hidden = tag.getAttribute("data-start") !== startStage;
+    });
+    return;
+  }
+  if (t.closest("#reset")) {
+    if (window.confirm(T(UI.resetAsk))) {
+      done = {}; startStage = ""; write(KEY, "{}"); write(SKEY, "");
+      render();
+    }
+  }
+});
+
+render();
+</script>
+</body>
+</html>
